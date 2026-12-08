@@ -1,0 +1,15 @@
+# /etc/netplan/01-netcfg.yaml
+# enp0s3 - 1-adapter (NAT): Internetga chiqish, manzil DHCP orqali olinadi
+# enp0s8 - 2-adapter (Host-only): host kompyuter bilan aloqa, statik manzil
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      dhcp4: true
+    enp0s8:
+      dhcp4: false
+      addresses:
+        - 192.168.56.10/24
+      nameservers:
+        addresses: [8.8.8.8, 1.1.1.1]
